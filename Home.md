@@ -22,10 +22,14 @@ Instabug
         * [.setUserData(userData)](#module_Instabug.setUserData)
         * [.IBGLog(log)](#module_Instabug.IBGLog)
         * [.setUserStepsEnabled(isUserStepsEnabled)](#module_Instabug.setUserStepsEnabled)
+        * [.setPreSendingHandler(preSendingHandler)](#module_Instabug.setPreSendingHandler)
+        * [.setPreInvocationHandler(preInvocationHandler)](#module_Instabug.setPreInvocationHandler)
+        * [.setPostInvocatioHandler(postInvocationHandler)](#module_Instabug.setPostInvocatioHandler)
         * [.showIntroMessage()](#module_Instabug.showIntroMessage)
         * [.setUserEmail(userEmail)](#module_Instabug.setUserEmail)
         * [.setUserName(userName)](#module_Instabug.setUserName)
         * [.setWillSkipScreenshotAnnotation(willSkipeScreenshotAnnotation)](#module_Instabug.setWillSkipScreenshotAnnotation)
+        * [.getUnreadMessagesCount(messageCountCallback)](#module_Instabug.getUnreadMessagesCount)
         * [.setInvocationEvent(invocationEvent)](#module_Instabug.setInvocationEvent)
         * [.setPushNotificationsEnabled(isPushNotificationEnabled)](#module_Instabug.setPushNotificationsEnabled)
         * [.setEmailFieldRequired(isEmailFieldRequired)](#module_Instabug.setEmailFieldRequired)
@@ -38,23 +42,26 @@ Instabug
         * [.setPrimaryColor(color)](#module_Instabug.setPrimaryColor)
         * [.appendTags(tags)](#module_Instabug.appendTags)
         * [.resetTags()](#module_Instabug.resetTags)
+        * [.getTags(tagsCallback)](#module_Instabug.getTags)
         * [.setStringToKey(string, key)](#module_Instabug.setStringToKey)
         * [.setAttachmentTypesEnabled(screenShot, extraScreenShot, galleryImage, voiceNote, screenRecording)](#module_Instabug.setAttachmentTypesEnabled)
         * [.setChatNotificationEnabled(isChatNotificationEnabled)](#module_Instabug.setChatNotificationEnabled)
+        * [.setOnNewMessageHandler(onNewMessgaeHandler)](#module_Instabug.setOnNewMessageHandler)
         * [.setPromptOptions(bugReportEnabled, feedbackEnabled, chatEnabled)](#module_Instabug.setPromptOptions)
+        * [.isInstabugNotification(dict, isInstabugNotificationCallback)](#module_Instabug.isInstabugNotification)
     * _inner_
-        * [~handler](#module_Instabug..handler) : <code>function</code>
-        * [~handler](#module_Instabug..handler) : <code>function</code>
-        * [~handler](#module_Instabug..handler) : <code>function</code>
-        * [~responseCallback](#module_Instabug..responseCallback) : <code>function</code>
-        * [~responseCallback](#module_Instabug..responseCallback) : <code>function</code>
-        * [~handler](#module_Instabug..handler) : <code>function</code>
-        * [~responseCallback](#module_Instabug..responseCallback) : <code>function</code>
+        * [~preSendingHandler](#module_Instabug..preSendingHandler) : <code>function</code>
+        * [~preSendingHandler](#module_Instabug..preSendingHandler) : <code>function</code>
+        * [~postInvocationHandler](#module_Instabug..postInvocationHandler) : <code>function</code>
+        * [~messageCountCallback](#module_Instabug..messageCountCallback) : <code>function</code>
+        * [~tagsCallback](#module_Instabug..tagsCallback) : <code>function</code>
+        * [~onNewMessgaeHandler](#module_Instabug..onNewMessgaeHandler) : <code>function</code>
+        * [~isInstabugNotificationCallback](#module_Instabug..isInstabugNotificationCallback) : <code>function</code>
 
 <a name="module_Instabug.invocationEvent"></a>
 
 ### Instabug.invocationEvent : <code>enum</code>
-Events that invokes the SDK.
+The event used to invoke the feedback form
 
 **Kind**: static enum of <code>[Instabug](#module_Instabug)</code>  
 **Read only**: true  
@@ -75,6 +82,7 @@ Events that invokes the SDK.
 Type of SDK dismiss
 
 **Kind**: static enum of <code>[Instabug](#module_Instabug)</code>  
+**Read only**: true  
 **Properties**
 
 | Name | Type | Default |
@@ -89,6 +97,7 @@ Type of SDK dismiss
 Type of report to be submit
 
 **Kind**: static enum of <code>[Instabug](#module_Instabug)</code>  
+**Read only**: true  
 **Properties**
 
 | Name | Type | Default |
@@ -102,6 +111,7 @@ Type of report to be submit
 The mode used upon invocating the SDK
 
 **Kind**: static enum of <code>[Instabug](#module_Instabug)</code>  
+**Read only**: true  
 **Properties**
 
 | Name | Type | Default |
@@ -118,6 +128,7 @@ The mode used upon invocating the SDK
 The supported locales
 
 **Kind**: static enum of <code>[Instabug](#module_Instabug)</code>  
+**Read only**: true  
 **Properties**
 
 | Name | Type | Default |
@@ -145,6 +156,7 @@ The supported locales
 The color theme of the different UI elements
 
 **Kind**: static enum of <code>[Instabug](#module_Instabug)</code>  
+**Read only**: true  
 **Properties**
 
 | Name | Type | Default |
@@ -158,6 +170,7 @@ The color theme of the different UI elements
 Rectangle edges
 
 **Kind**: static enum of <code>[Instabug](#module_Instabug)</code>  
+**Read only**: true  
 **Properties**
 
 | Name | Type | Default |
@@ -173,6 +186,7 @@ Rectangle edges
 Instabug strings
 
 **Kind**: static enum of <code>[Instabug](#module_Instabug)</code>  
+**Read only**: true  
 **Properties**
 
 | Name | Type | Default |
@@ -311,6 +325,45 @@ with each report being sent.
 | --- | --- | --- |
 | isUserStepsEnabled | <code>boolean</code> | A boolean to set user steps tracking to being enabled or disabled. |
 
+<a name="module_Instabug.setPreSendingHandler"></a>
+
+### Instabug.setPreSendingHandler(preSendingHandler)
+Sets a block of code to be executed before sending each report.
+This block is executed in the background before sending each report. Could
+be used for attaching logs and extra data to reports.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| preSendingHandler | <code>preSendingHandler</code> | A callback that gets executed before sending each bug report. |
+
+<a name="module_Instabug.setPreInvocationHandler"></a>
+
+### Instabug.setPreInvocationHandler(preInvocationHandler)
+Sets a block of code to be executed just before the SDK's UI is presented.
+This block is executed on the UI thread. Could be used for performing any 
+UI changes before the SDK's UI is shown.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| preInvocationHandler | <code>preInvocationHandler</code> | A callback that gets executed before invoking the SDK |
+
+<a name="module_Instabug.setPostInvocatioHandler"></a>
+
+### Instabug.setPostInvocatioHandler(postInvocationHandler)
+Sets a block of code to be executed right after the SDK's UI is dismissed.
+This block is executed on the UI thread. Could be used for performing any
+UI changes after the SDK's UI is dismissed.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| postInvocationHandler | <code>postInvocationHandler</code> | A callback to get executed after dismissing the SDK. |
+
 <a name="module_Instabug.showIntroMessage"></a>
 
 ### Instabug.showIntroMessage()
@@ -355,6 +408,19 @@ sending feedback.
 | Param | Type | Description |
 | --- | --- | --- |
 | willSkipeScreenshotAnnotation | <code>boolean</code> | sets whether screenshot view is shown or not. Passing YES will show screenshot view for both feedback and bug reporting, while passing NO will disable it for both. |
+
+<a name="module_Instabug.getUnreadMessagesCount"></a>
+
+### Instabug.getUnreadMessagesCount(messageCountCallback)
+Returns the number of unread messages the user currently has.
+Use this method to get the number of unread messages the user
+has, then possibly notify them about it with your own UI.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| messageCountCallback | <code>messageCountCallback</code> | callback with argument  Notifications count, or -1 incase the SDK has not been initialized. |
 
 <a name="module_Instabug.setInvocationEvent"></a>
 
@@ -424,7 +490,7 @@ Default for iPad is 0.6.
 ### Instabug.setFloatingButtonEdge(floatingButtonEdge, offsetFromTop)
 Sets the default edge and offset from the top at which the floating button
 will be shown. Different orientations are already handled.
-Default for `floatingButtonEdge` is `constants.rectEdge.maxX`.
+Default for `floatingButtonEdge` is `rectEdge.maxX`.
 Default for `floatingButtonOffsetFromTop` is 50
 
 **Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
@@ -503,6 +569,17 @@ bug or crash.
 Manually removes all tags of reported feedback, bug or crash.
 
 **Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+<a name="module_Instabug.getTags"></a>
+
+### Instabug.getTags(tagsCallback)
+Gets all tags of reported feedback, bug or crash.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| tagsCallback | <code>tagsCallback</code> | callback with argument tags of reported feedback, bug or crash. |
+
 <a name="module_Instabug.setStringToKey"></a>
 
 ### Instabug.setStringToKey(string, key)
@@ -543,6 +620,17 @@ new message.
 | --- | --- | --- |
 | isChatNotificationEnabled | <code>boolean</code> | A boolean to set whether notifications are enabled or disabled. |
 
+<a name="module_Instabug.setOnNewMessageHandler"></a>
+
+### Instabug.setOnNewMessageHandler(onNewMessgaeHandler)
+Sets a block of code that gets executed when a new message is received.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| onNewMessgaeHandler | <code>onNewMessgaeHandler</code> | A callback that gets  executed when a new message is received. |
+
 <a name="module_Instabug.setPromptOptions"></a>
 
 ### Instabug.setPromptOptions(bugReportEnabled, feedbackEnabled, chatEnabled)
@@ -559,28 +647,40 @@ By default, all three options are enabled.
 | feedbackEnabled | <code>boolean</code> | A boolean to indicate whether feedback is  enabled or disabled. |
 | chatEnabled | <code>boolean</code> | A boolean to indicate whether chat is enabled  or disabled. |
 
-<a name="module_Instabug..handler"></a>
+<a name="module_Instabug.isInstabugNotification"></a>
 
-### Instabug~handler : <code>function</code>
-Sets a block of code to be executed before sending each report.
-This block is executed in the background before sending each report. Could
-be used for attaching logs and extra data to reports.
+### Instabug.isInstabugNotification(dict, isInstabugNotificationCallback)
+Checks if a notification is from Instabug.
+If you are using push notifications, use this method to check whether an
+incoming notification is from Instabug or not. If this method returns YES,
+you should call didReceiveRemoteNotification: to let the Instabug handle
+the notification. Otherwise, handle the notification on your own.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| dict | <code>Object</code> | Notification's userInfo |
+| isInstabugNotificationCallback | <code>isInstabugNotificationCallback</code> | callback with argument isInstabugNotification |
+
+<a name="module_Instabug..preSendingHandler"></a>
+
+### Instabug~preSendingHandler : <code>function</code>
+A callback that gets executed before sending each bug report.
 
 **Kind**: inner typedef of <code>[Instabug](#module_Instabug)</code>  
-<a name="module_Instabug..handler"></a>
+<a name="module_Instabug..preSendingHandler"></a>
 
-### Instabug~handler : <code>function</code>
+### Instabug~preSendingHandler : <code>function</code>
 Sets a block of code to be executed just before the SDK's UI is presented.
 This block is executed on the UI thread. Could be used for performing any 
 UI changes before the SDK's UI is shown.
 
 **Kind**: inner typedef of <code>[Instabug](#module_Instabug)</code>  
-<a name="module_Instabug..handler"></a>
+<a name="module_Instabug..postInvocationHandler"></a>
 
-### Instabug~handler : <code>function</code>
-Sets a block of code to be executed right after the SDK's UI is dismissed.
-This block is executed on the UI thread. Could be used for performing any
-UI changes after the SDK's UI is dismissed.
+### Instabug~postInvocationHandler : <code>function</code>
+A callback that gets executed after the SDK's UI is dismissed.
 
 **Kind**: inner typedef of <code>[Instabug](#module_Instabug)</code>  
 
@@ -589,23 +689,18 @@ UI changes after the SDK's UI is dismissed.
 | dismissType | <code>dismissType</code> | How the SDK was dismissed. |
 | reportType | <code>reportType</code> | Type of report that has been sent. Will be set  to IBGReportTypeBug in case the SDK has been dismissed without selecting a  report type, so you might need to check issueState before reportType |
 
-<a name="module_Instabug..responseCallback"></a>
+<a name="module_Instabug..messageCountCallback"></a>
 
-### Instabug~responseCallback : <code>function</code>
-Returns the number of unread messages the user currently has.
-Use this method to get the number of unread messages the user
-has, then possibly notify them about it with your own UI.
+### Instabug~messageCountCallback : <code>function</code>
+return callback
 
 **Kind**: inner typedef of <code>[Instabug](#module_Instabug)</code>  
+**Param{number}**: responseCount Notifications count, or -1 incase the SDK has 
+not been initialized.  
+<a name="module_Instabug..tagsCallback"></a>
 
-| Param | Type | Description |
-| --- | --- | --- |
-| responseCount | <code>number</code> | Notifications count, or -1 incase the SDK has  not been initialized. |
-
-<a name="module_Instabug..responseCallback"></a>
-
-### Instabug~responseCallback : <code>function</code>
-Gets all tags of reported feedback, bug or crash.
+### Instabug~tagsCallback : <code>function</code>
+return callback
 
 **Kind**: inner typedef of <code>[Instabug](#module_Instabug)</code>  
 
@@ -613,25 +708,20 @@ Gets all tags of reported feedback, bug or crash.
 | --- | --- | --- |
 | tags | <code>Array.&lt;string&gt;</code> | of reported feedback, bug or crash. |
 
-<a name="module_Instabug..handler"></a>
+<a name="module_Instabug..onNewMessgaeHandler"></a>
 
-### Instabug~handler : <code>function</code>
-Sets a block of code that gets executed when a new message is received.
+### Instabug~onNewMessgaeHandler : <code>function</code>
+A callback that gets executed when a new message is received.
 
 **Kind**: inner typedef of <code>[Instabug](#module_Instabug)</code>  
-<a name="module_Instabug..responseCallback"></a>
+<a name="module_Instabug..isInstabugNotificationCallback"></a>
 
-### Instabug~responseCallback : <code>function</code>
-Checks if a notification is from Instabug.
-If you are using push notifications, use this method to check whether an
-incoming notification is from Instabug or not. If this method returns YES,
-you should call didReceiveRemoteNotification: to let the Instabug handle
-the notification. Otherwise, handle the notification on your own.
+### Instabug~isInstabugNotificationCallback : <code>function</code>
+return callback
 
 **Kind**: inner typedef of <code>[Instabug](#module_Instabug)</code>  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| dict | <code>Object</code> | Notification's userInfo |
-| isInstabugNotification | <code>boolean</code> |  |
+| Param | Type |
+| --- | --- |
+| isInstabugNotification | <code>boolean</code> | 
 
