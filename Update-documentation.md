@@ -24,30 +24,30 @@ Instabug
         * [.setUserStepsEnabled(isUserStepsEnabled)](#module_Instabug.setUserStepsEnabled)
         * [.setPreSendingHandler(preSendingHandler)](#module_Instabug.setPreSendingHandler)
         * [.setPreInvocationHandler(preInvocationHandler)](#module_Instabug.setPreInvocationHandler)
-        * [.setPostInvocatioHandler(postInvocationHandler)](#module_Instabug.setPostInvocatioHandler)
+        * [.setPostInvocationHandler(postInvocationHandler)](#module_Instabug.setPostInvocationHandler)
         * [.showIntroMessage()](#module_Instabug.showIntroMessage)
         * [.setUserEmail(userEmail)](#module_Instabug.setUserEmail)
         * [.setUserName(userName)](#module_Instabug.setUserName)
-        * [.setWillSkipScreenshotAnnotation(willSkipeScreenshotAnnotation)](#module_Instabug.setWillSkipScreenshotAnnotation)
+        * [.setWillSkipScreenshotAnnotation(willSkipScreenshotAnnotation)](#module_Instabug.setWillSkipScreenshotAnnotation)
         * [.getUnreadMessagesCount(messageCountCallback)](#module_Instabug.getUnreadMessagesCount)
         * [.setInvocationEvent(invocationEvent)](#module_Instabug.setInvocationEvent)
         * [.setPushNotificationsEnabled(isPushNotificationEnabled)](#module_Instabug.setPushNotificationsEnabled)
         * [.setEmailFieldRequired(isEmailFieldRequired)](#module_Instabug.setEmailFieldRequired)
         * [.setCommentFieldRequired(isCommentFieldRequired)](#module_Instabug.setCommentFieldRequired)
-        * [.setShakingThresholdForiPhone(iPhoneShakingThreshold, iPadShakingThreshold)](#module_Instabug.setShakingThresholdForiPhone)
+        * [.setShakingThresholdForIPhone(iPhoneShakingThreshold, iPadShakingThreshold)](#module_Instabug.setShakingThresholdForIPhone)
         * [.setFloatingButtonEdge(floatingButtonEdge, offsetFromTop)](#module_Instabug.setFloatingButtonEdge)
         * [.setLocale(locale)](#module_Instabug.setLocale)
         * [.setIntroMessageEnabled(isIntroMessageEnabled)](#module_Instabug.setIntroMessageEnabled)
-        * [.setColorTheme({colorTheme))](#module_Instabug.setColorTheme)
-        * [.setPrimaryColor(color)](#module_Instabug.setPrimaryColor)
+        * [.setColorTheme(colorTheme)](#module_Instabug.setColorTheme)
+        * [.setPrimaryColor(primaryColor)](#module_Instabug.setPrimaryColor)
         * [.appendTags(tags)](#module_Instabug.appendTags)
         * [.resetTags()](#module_Instabug.resetTags)
         * [.getTags(tagsCallback)](#module_Instabug.getTags)
         * [.setStringToKey(string, key)](#module_Instabug.setStringToKey)
-        * [.setAttachmentTypesEnabled(screenShot, extraScreenShot, galleryImage, voiceNote, screenRecording)](#module_Instabug.setAttachmentTypesEnabled)
+        * [.setAttachmentTypesEnabled(screenshot, extraScreenshot, galleryImage, voiceNote, screenRecording)](#module_Instabug.setAttachmentTypesEnabled)
         * [.setChatNotificationEnabled(isChatNotificationEnabled)](#module_Instabug.setChatNotificationEnabled)
-        * [.setOnNewMessageHandler(onNewMessgaeHandler)](#module_Instabug.setOnNewMessageHandler)
-        * [.setPromptOptions(bugReportEnabled, feedbackEnabled, chatEnabled)](#module_Instabug.setPromptOptions)
+        * [.setOnNewMessageHandler(onNewMessageHandler)](#module_Instabug.setOnNewMessageHandler)
+        * [.setPromptOptions(isBugReportingEnabled, isFeedbackReportingEnabled, isChatEnabled)](#module_Instabug.setPromptOptions)
         * [.isInstabugNotification(dict, isInstabugNotificationCallback)](#module_Instabug.isInstabugNotification)
     * _inner_
         * [~preSendingHandler](#module_Instabug..preSendingHandler) : <code>function</code>
@@ -73,7 +73,6 @@ The event used to invoke the feedback form
 | shake | <code>number</code> | <code>Instabug.invocationEventShake</code> | 
 | screenshot | <code>number</code> | <code>Instabug.invocationEventScreenshot</code> | 
 | twoFingersSwipe | <code>number</code> | <code>Instabug.invocationEventTwoFingersSwipe</code> | 
-| rightEdgePan | <code>number</code> | <code>Instabug.invocationEventRightEdgePan</code> | 
 | floatingButton | <code>number</code> | <code>Instabug.invocationEventFloatingButton</code> | 
 
 <a name="module_Instabug.dismissType"></a>
@@ -228,7 +227,7 @@ Instabug strings
 | chatsHeaderTitle | <code>number</code> | <code>Instabug.chatsHeaderTitle</code> | 
 | team | <code>number</code> | <code>Instabug.team</code> | 
 | messageNotification | <code>number</code> | <code>Instabug.messageNotification</code> | 
-| messagesNotifiactionAndOthers | <code>number</code> | <code>Instabug.messagesNotifiactionAndOthers</code> | 
+| messagesNotificationAndOthers | <code>number</code> | <code>Instabug.messagesNotificationAndOthers</code> | 
 
 <a name="module_Instabug.startWithToken"></a>
 
@@ -342,7 +341,7 @@ be used for attaching logs and extra data to reports.
 
 ### Instabug.setPreInvocationHandler(preInvocationHandler)
 Sets a block of code to be executed just before the SDK's UI is presented.
-This block is executed on the UI thread. Could be used for performing any 
+This block is executed on the UI thread. Could be used for performing any
 UI changes before the SDK's UI is shown.
 
 **Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
@@ -351,9 +350,9 @@ UI changes before the SDK's UI is shown.
 | --- | --- | --- |
 | preInvocationHandler | <code>preInvocationHandler</code> | A callback that gets executed before invoking the SDK |
 
-<a name="module_Instabug.setPostInvocatioHandler"></a>
+<a name="module_Instabug.setPostInvocationHandler"></a>
 
-### Instabug.setPostInvocatioHandler(postInvocationHandler)
+### Instabug.setPostInvocationHandler(postInvocationHandler)
 Sets a block of code to be executed right after the SDK's UI is dismissed.
 This block is executed on the UI thread. Could be used for performing any
 UI changes after the SDK's UI is dismissed.
@@ -398,7 +397,7 @@ Defaults to an empty string.
 
 <a name="module_Instabug.setWillSkipScreenshotAnnotation"></a>
 
-### Instabug.setWillSkipScreenshotAnnotation(willSkipeScreenshotAnnotation)
+### Instabug.setWillSkipScreenshotAnnotation(willSkipScreenshotAnnotation)
 Enables/disables screenshot view when reporting a bug/improvement.
 By default, screenshot view is shown when reporting a bug, but not when
 sending feedback.
@@ -407,7 +406,7 @@ sending feedback.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| willSkipeScreenshotAnnotation | <code>boolean</code> | sets whether screenshot view is shown or not. Passing YES will show screenshot view for both feedback and bug reporting, while passing NO will disable it for both. |
+| willSkipScreenshotAnnotation | <code>boolean</code> | sets whether screenshot view is shown or not. Passing YES will show screenshot view for both feedback and bug reporting, while passing NO will disable it for both. |
 
 <a name="module_Instabug.getUnreadMessagesCount"></a>
 
@@ -420,7 +419,7 @@ has, then possibly notify them about it with your own UI.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| messageCountCallback | <code>messageCountCallback</code> | callback with argument  Notifications count, or -1 incase the SDK has not been initialized. |
+| messageCountCallback | <code>messageCountCallback</code> | callback with argument Notifications count, or -1 incase the SDK has not been initialized. |
 
 <a name="module_Instabug.setInvocationEvent"></a>
 
@@ -432,7 +431,7 @@ Default is set by `Instabug.startWithToken`.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| invocationEvent | <code>invocattionEvent</code> | Event that invokes the feedback form. |
+| invocationEvent | <code>invocationEvent</code> | Event that invokes the feedback form. |
 
 <a name="module_Instabug.setPushNotificationsEnabled"></a>
 
@@ -471,9 +470,9 @@ Defaults to NO.
 | --- | --- | --- |
 | isCommentFieldRequired | <code>boolean</code> | A boolean to indicate whether comment field is required or not. |
 
-<a name="module_Instabug.setShakingThresholdForiPhone"></a>
+<a name="module_Instabug.setShakingThresholdForIPhone"></a>
 
-### Instabug.setShakingThresholdForiPhone(iPhoneShakingThreshold, iPadShakingThreshold)
+### Instabug.setShakingThresholdForIPhone(iPhoneShakingThreshold, iPadShakingThreshold)
 Sets the threshold value of the shake gesture for iPhone/iPod Touch and iPad.
 Default for iPhone is 2.5.
 Default for iPad is 0.6.
@@ -498,7 +497,7 @@ Default for `floatingButtonOffsetFromTop` is 50
 | Param | Type | Description |
 | --- | --- | --- |
 | floatingButtonEdge | <code>rectEdge</code> | `maxX` to show on the right, or `minX` to show on the left. |
-| offsetFromTop | <code>numnber</code> | floatingButtonOffsetFromTop Top offset for floating button. |
+| offsetFromTop | <code>number</code> | floatingButtonOffsetFromTop Top offset for floating button. |
 
 <a name="module_Instabug.setLocale"></a>
 
@@ -528,18 +527,19 @@ Defaults to YES.
 
 <a name="module_Instabug.setColorTheme"></a>
 
-### Instabug.setColorTheme({colorTheme))
+### Instabug.setColorTheme(colorTheme)
 Sets the color theme of the SDK's whole UI.
+the SDK's UI to.
 
 **Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
 
-| Param | Description |
-| --- | --- |
-| {colorTheme) | colorTheme An `colorTheme` to set the SDK's UI to. |
+| Param |
+| --- |
+| colorTheme | 
 
 <a name="module_Instabug.setPrimaryColor"></a>
 
-### Instabug.setPrimaryColor(color)
+### Instabug.setPrimaryColor(primaryColor)
 Sets the primary color of the SDK's UI.
 Sets the color of UI elements indicating interactivity or call to action.
 To use, import processColor and pass to it with argument the color hex
@@ -549,7 +549,7 @@ as argument.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| color | <code>color</code> | A color to set the UI elements of the SDK to. |
+| primaryColor | <code>color</code> | A color to set the UI elements of the SDK to. |
 
 <a name="module_Instabug.appendTags"></a>
 
@@ -595,15 +595,15 @@ Allows you to customize any of the strings shown to users in the SDK.
 
 <a name="module_Instabug.setAttachmentTypesEnabled"></a>
 
-### Instabug.setAttachmentTypesEnabled(screenShot, extraScreenShot, galleryImage, voiceNote, screenRecording)
+### Instabug.setAttachmentTypesEnabled(screenshot, extraScreenshot, galleryImage, voiceNote, screenRecording)
 Sets whether attachments in bug reporting and in-app messaging are enabled or not.
 
 **Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| screenShot | <code>boolean</code> | A boolean to enable or disable screenshot attachments. |
-| extraScreenShot | <code>boolean</code> | A boolean to enable or disable extra screenshot attachments. |
+| screenshot | <code>boolean</code> | A boolean to enable or disable screenshot attachments. |
+| extraScreenshot | <code>boolean</code> | A boolean to enable or disable extra screenshot attachments. |
 | galleryImage | <code>boolean</code> | A boolean to enable or disable gallery image attachments. In iOS 10+,NSPhotoLibraryUsageDescription should be set in info.plist to enable gallery image attachments. |
 | voiceNote | <code>boolean</code> | A boolean to enable or disable voice note attachments. In iOS 10+, NSMicrophoneUsageDescription should be set in info.plist to enable voiceNote attachments. |
 | screenRecording | <code>boolean</code> | A boolean to enable or disable screen recording attachments. |
@@ -622,18 +622,18 @@ new message.
 
 <a name="module_Instabug.setOnNewMessageHandler"></a>
 
-### Instabug.setOnNewMessageHandler(onNewMessgaeHandler)
+### Instabug.setOnNewMessageHandler(onNewMessageHandler)
 Sets a block of code that gets executed when a new message is received.
 
 **Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| onNewMessgaeHandler | <code>onNewMessgaeHandler</code> | A callback that gets  executed when a new message is received. |
+| onNewMessageHandler | <code>onNewMessgaeHandler</code> | A callback that gets executed when a new message is received. |
 
 <a name="module_Instabug.setPromptOptions"></a>
 
-### Instabug.setPromptOptions(bugReportEnabled, feedbackEnabled, chatEnabled)
+### Instabug.setPromptOptions(isBugReportingEnabled, isFeedbackReportingEnabled, isChatEnabled)
 Enables/disables prompt options when SDK is invoked.
 When only a single option is enabled, it become the default invocation mode.
 If all options are disabled, bug reporting becomes the default invocation mode.
@@ -643,9 +643,9 @@ By default, all three options are enabled.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| bugReportEnabled | <code>boolean</code> | A boolean to indicate whether bug reports are enabled or disabled. |
-| feedbackEnabled | <code>boolean</code> | A boolean to indicate whether feedback is  enabled or disabled. |
-| chatEnabled | <code>boolean</code> | A boolean to indicate whether chat is enabled  or disabled. |
+| isBugReportingEnabled | <code>boolean</code> | A boolean to indicate whether bug reports are enabled or disabled. |
+| isFeedbackReportingEnabled | <code>boolean</code> | A boolean to indicate whether feedback is enabled or disabled. |
+| isChatEnabled | <code>boolean</code> | A boolean to indicate whether chat is enabled or disabled. |
 
 <a name="module_Instabug.isInstabugNotification"></a>
 
@@ -673,7 +673,7 @@ A callback that gets executed before sending each bug report.
 
 ### Instabug~preSendingHandler : <code>function</code>
 Sets a block of code to be executed just before the SDK's UI is presented.
-This block is executed on the UI thread. Could be used for performing any 
+This block is executed on the UI thread. Could be used for performing any
 UI changes before the SDK's UI is shown.
 
 **Kind**: inner typedef of <code>[Instabug](#module_Instabug)</code>  
@@ -687,7 +687,7 @@ A callback that gets executed after the SDK's UI is dismissed.
 | Param | Type | Description |
 | --- | --- | --- |
 | dismissType | <code>dismissType</code> | How the SDK was dismissed. |
-| reportType | <code>reportType</code> | Type of report that has been sent. Will be set  to IBGReportTypeBug in case the SDK has been dismissed without selecting a  report type, so you might need to check issueState before reportType |
+| reportType | <code>reportType</code> | Type of report that has been sent. Will be set to IBGReportTypeBug in case the SDK has been dismissed without selecting a report type, so you might need to check issueState before reportType |
 
 <a name="module_Instabug..messageCountCallback"></a>
 
@@ -695,7 +695,7 @@ A callback that gets executed after the SDK's UI is dismissed.
 return callback
 
 **Kind**: inner typedef of <code>[Instabug](#module_Instabug)</code>  
-**Param{number}**: responseCount Notifications count, or -1 incase the SDK has 
+**Param{number}**: responseCount Notifications count, or -1 incase the SDK has
 not been initialized.  
 <a name="module_Instabug..tagsCallback"></a>
 
