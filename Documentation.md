@@ -49,6 +49,30 @@ Instabug
         * [.setOnNewMessageHandler(onNewMessageHandler)](#module_Instabug.setOnNewMessageHandler)
         * [.setPromptOptions(isBugReportingEnabled, isFeedbackReportingEnabled, isChatEnabled)](#module_Instabug.setPromptOptions)
         * [.isInstabugNotification(dict, isInstabugNotificationCallback)](#module_Instabug.isInstabugNotification)
+        * [.reportJsException(error, errorIdentifier)](#module_Instabug.reportJsException)
+        * [.captureJsErrors()](#module_Instabug.captureJsErrors)
+        * [.addFileAttachment(stringURL)](#module_Instabug.addFileAttachment)
+        * [.clearFileAttachments()](#module_Instabug.clearFileAttachments)
+        * [.setShowEmailField(shouldShowEmailField)](#module_Instabug.setShowEmailField)
+        * [.identifyUserWithEmail(email, name)](#module_Instabug.identifyUserWithEmail)
+        * [.logOut()](#module_Instabug.logOut)
+        * [.setPostSendingDialogEnabled(isPostSendingDialogEnabled)](#module_Instabug.setPostSendingDialogEnabled)
+        * [.setReportCategories(titles, name)](#module_Instabug.setReportCategories)
+        * [.setViewHierarchyEnabled(viewHierarchyEnabled)](#module_Instabug.setViewHierarchyEnabled)
+        * [.logUserEventWithName(name)](#module_Instabug.logUserEventWithName)
+        * [.logUserEventWithNameAndParams(name, params)](#module_Instabug.logUserEventWithNameAndParams)
+        * [.logVerbose(message)](#module_Instabug.logVerbose)
+        * [.logInfo(message)](#module_Instabug.logInfo)
+        * [.logDebug(message)](#module_Instabug.logDebug)
+        * [.logError(message)](#module_Instabug.logError)
+        * [.logWarn(message)](#module_Instabug.logWarn)
+        * [.logWTF(message)](#module_Instabug.logWTF)
+        * [.clearLogs()](#module_Instabug.clearLogs)
+        * [.setUserAttribute(key, value)](#module_Instabug.setUserAttribute)
+        * [.getUserAttribute(key, userAttributeCallback)](#module_Instabug.getUserAttribute)
+        * [.removeUserAttribute(key)](#module_Instabug.removeUserAttribute)
+        * [.getAllUserAttributes(userAttributesCallback)](#module_Instabug.getAllUserAttributes)
+        * [.clearAllUserAttributes()](#module_Instabug.clearAllUserAttributes)
     * _inner_
         * [~preSendingHandler](#module_Instabug..preSendingHandler) : <code>function</code>
         * [~preSendingHandler](#module_Instabug..preSendingHandler) : <code>function</code>
@@ -57,6 +81,8 @@ Instabug
         * [~tagsCallback](#module_Instabug..tagsCallback) : <code>function</code>
         * [~onNewMessgaeHandler](#module_Instabug..onNewMessgaeHandler) : <code>function</code>
         * [~isInstabugNotificationCallback](#module_Instabug..isInstabugNotificationCallback) : <code>function</code>
+        * [~userAttributeCallback](#module_Instabug..userAttributeCallback) : <code>function</code>
+        * [~userAttributesCallback](#module_Instabug..userAttributesCallback) : <code>function</code>
 
 <a name="module_Instabug.invocationEvent"></a>
 
@@ -663,6 +689,322 @@ the notification. Otherwise, handle the notification on your own.
 | dict | <code>Object</code> | Notification's userInfo |
 | isInstabugNotificationCallback | <code>isInstabugNotificationCallback</code> | callback with argument isInstabugNotification |
 
+<a name="module_Instabug.reportJsException"></a>
+
+### Instabug.reportJsException(error, errorIdentifier)
+Report a caught exception to Instabug dashboard
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+**Throws**:
+
+- Error if error param type wasn't Error
+
+
+| Param | Description |
+| --- | --- |
+| error | the error to be reported |
+| errorIdentifier | used to group issues manually reported |
+
+<a name="module_Instabug.captureJsErrors"></a>
+
+### Instabug.captureJsErrors()
+Report un-caught exceptions to Instabug dashboard
+We don't send exceptions from __DEV__, since it's way too noisy!
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+<a name="module_Instabug.addFileAttachment"></a>
+
+### Instabug.addFileAttachment(stringURL)
+Add file to attached files with each report being sent.
+A new copy of the file at fileURL will be attached with each bug report being sent. The file is only copied
+at the time of sending the report, so you could safely call this API whenever the file is available on disk, and the copy
+attached to your bug reports will always contain that latest changes at the time of sending the report.
+
+Each call to this method adds the file to the files attached, until a maximum of 3 then it overrides the first file. 
+The file has to be available locally at the provided path when the report is being sent.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| stringURL | <code>string</code> | Path to a file that's going to be attached to each report. |
+
+<a name="module_Instabug.clearFileAttachments"></a>
+
+### Instabug.clearFileAttachments()
+Clear list of files to be attached with each report.
+This method doesn't delete any files from the file system. It will just removes them for the list of files
+to be attached with each report.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+<a name="module_Instabug.setShowEmailField"></a>
+
+### Instabug.setShowEmailField(shouldShowEmailField)
+Shows/Hides email field.
+Defaults to show email field.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| shouldShowEmailField | <code>boolean</code> | true to show the email field, false to hide it. |
+
+<a name="module_Instabug.identifyUserWithEmail"></a>
+
+### Instabug.identifyUserWithEmail(email, name)
+It also reset the chats on device to that email and removes user attributes, user data and completed surveys.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+**Summary**: Sets the default value of the user's email and hides the email field from the reporting UI 
+and set the user's name to be included with all reports.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| email | <code>string</code> | Email address to be set as the user's email. |
+| name | <code>string</code> | Name of the user to be set. |
+
+<a name="module_Instabug.logOut"></a>
+
+### Instabug.logOut()
+Sets the default value of the user's email to nil and show email field and remove user name from all reports
+It also reset the chats on device and removes user attributes, user data and completed surveys.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+<a name="module_Instabug.setPostSendingDialogEnabled"></a>
+
+### Instabug.setPostSendingDialogEnabled(isPostSendingDialogEnabled)
+Sets whether to show a "Thank You" dialog after a bug report is sent or not.
+Defaults to YES.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| isPostSendingDialogEnabled | <code>boolean</code> | A boolean to indicate whether the dialog is enabled or not. |
+
+<a name="module_Instabug.setReportCategories"></a>
+
+### Instabug.setReportCategories(titles, name)
+Sets an array of report categories to be shown for users to select from before reporting a bug or sending 
+feedback.
+Use this method to give users a list of choices of categories their bug report or feedback might be related
+to. Selected category will be shown as a tag on your dashboard.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| titles | <code>array</code> | titles to be shown in the list. |
+| name | <code>array</code> | names of icons to be shown along with titles. Use the same names you would use |
+
+<a name="module_Instabug.setViewHierarchyEnabled"></a>
+
+### Instabug.setViewHierarchyEnabled(viewHierarchyEnabled)
+Enables/disables inspect view hierarchy when reporting a bug/feedback.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| viewHierarchyEnabled | <code>boolean</code> | A boolean to set whether view hierarchy are enabled or disabled. |
+
+<a name="module_Instabug.logUserEventWithName"></a>
+
+### Instabug.logUserEventWithName(name)
+Logs a user event that happens through the lifecycle of the application.
+Logged user events are going to be sent with each report, as well as at the end of a session.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| name | <code>string</code> | Event name. |
+
+<a name="module_Instabug.logUserEventWithNameAndParams"></a>
+
+### Instabug.logUserEventWithNameAndParams(name, params)
+Logs a user event that happens through the lifecycle of the application.
+Logged user events are going to be sent with each report, as well as at the end of a session.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| name | <code>string</code> | Event name. |
+| params | <code>Object</code> | An optional dictionary or parameters to be associated with the event. |
+
+<a name="module_Instabug.logVerbose"></a>
+
+### Instabug.logVerbose(message)
+Appends a log message to Instabug internal log
+<p>
+These logs are then sent along the next uploaded report.
+All log messages are timestamped <br/>
+Logs aren't cleared per single application run.
+If you wish to reset the logs,
+use [#clearLogs()](#clearLogs()) ()}
+</p>
+Note: logs passed to this method are <b>NOT</b> printed to Logcat
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Description |
+| --- | --- |
+| message | the message |
+
+<a name="module_Instabug.logInfo"></a>
+
+### Instabug.logInfo(message)
+Appends a log message to Instabug internal log
+<p>
+These logs are then sent along the next uploaded report.
+All log messages are timestamped <br/>
+Logs aren't cleared per single application run.
+If you wish to reset the logs,
+use [#clearLogs()](#clearLogs()) ()}
+</p>
+Note: logs passed to this method are <b>NOT</b> printed to Logcat
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Description |
+| --- | --- |
+| message | the message |
+
+<a name="module_Instabug.logDebug"></a>
+
+### Instabug.logDebug(message)
+Appends a log message to Instabug internal log
+<p>
+These logs are then sent along the next uploaded report.
+All log messages are timestamped <br/>
+Logs aren't cleared per single application run.
+If you wish to reset the logs,
+use [#clearLogs()](#clearLogs()) ()}
+</p>
+Note: logs passed to this method are <b>NOT</b> printed to Logcat
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Description |
+| --- | --- |
+| message | the message |
+
+<a name="module_Instabug.logError"></a>
+
+### Instabug.logError(message)
+Appends a log message to Instabug internal log
+<p>
+These logs are then sent along the next uploaded report.
+All log messages are timestamped <br/>
+Logs aren't cleared per single application run.
+If you wish to reset the logs,
+use [#clearLogs()](#clearLogs()) ()}
+</p>
+Note: logs passed to this method are <b>NOT</b> printed to Logcat
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Description |
+| --- | --- |
+| message | the message |
+
+<a name="module_Instabug.logWarn"></a>
+
+### Instabug.logWarn(message)
+Appends a log message to Instabug internal log
+<p>
+These logs are then sent along the next uploaded report.
+All log messages are timestamped <br/>
+Logs aren't cleared per single application run.
+If you wish to reset the logs,
+use [#clearLogs()](#clearLogs()) ()}
+</p>
+Note: logs passed to this method are <b>NOT</b> printed to Logcat
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Description |
+| --- | --- |
+| message | the message |
+
+<a name="module_Instabug.logWTF"></a>
+
+### Instabug.logWTF(message)
+Appends a log message to Instabug internal log
+<p>
+These logs are then sent along the next uploaded report.
+All log messages are timestamped <br/>
+Logs aren't cleared per single application run.
+If you wish to reset the logs,
+use [#clearLogs()](#clearLogs()) ()}
+</p>
+Note: logs passed to this method are <b>NOT</b> printed to Logcat
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Description |
+| --- | --- |
+| message | the message |
+
+<a name="module_Instabug.clearLogs"></a>
+
+### Instabug.clearLogs()
+Clears Instabug internal log
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+<a name="module_Instabug.setUserAttribute"></a>
+
+### Instabug.setUserAttribute(key, value)
+Sets user attribute to overwrite it's value or create a new one if it doesn't exist.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Description |
+| --- | --- |
+| key | the attribute |
+| value | the value |
+
+<a name="module_Instabug.getUserAttribute"></a>
+
+### Instabug.getUserAttribute(key, userAttributeCallback)
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+**Summary**: Returns the user attribute associated with a given key.
+ aKey  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| key | <code>string</code> | The attribute key as string |
+| userAttributeCallback | <code>userAttributeCallback</code> | callback with argument as the desired user attribute value |
+
+<a name="module_Instabug.removeUserAttribute"></a>
+
+### Instabug.removeUserAttribute(key)
+Removes user attribute if exists.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+**See**: #setUserAttribute(String, String)  
+
+| Param | Description |
+| --- | --- |
+| key | the attribute key as string |
+
+<a name="module_Instabug.getAllUserAttributes"></a>
+
+### Instabug.getAllUserAttributes(userAttributesCallback)
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
+**Summary**: Returns all user attributes.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| userAttributesCallback | <code>userAttributesCallback</code> | callback with argument A new dictionary containing all the currently set user attributes, or an empty dictionary if no user attributes have been set. |
+
+<a name="module_Instabug.clearAllUserAttributes"></a>
+
+### Instabug.clearAllUserAttributes()
+Clears all user attributes if exists.
+
+**Kind**: static method of <code>[Instabug](#module_Instabug)</code>  
 <a name="module_Instabug..preSendingHandler"></a>
 
 ### Instabug~preSendingHandler : <code>function</code>
@@ -725,3 +1067,21 @@ return callback
 | --- | --- |
 | isInstabugNotification | <code>boolean</code> | 
 
+<a name="module_Instabug..userAttributeCallback"></a>
+
+### Instabug~userAttributeCallback : <code>function</code>
+return callback
+
+**Kind**: inner typedef of <code>[Instabug](#module_Instabug)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| value | <code>string</code> | for key in user attributes. |
+
+<a name="module_Instabug..userAttributesCallback"></a>
+
+### Instabug~userAttributesCallback : <code>function</code>
+return callback
+
+**Kind**: inner typedef of <code>[Instabug](#module_Instabug)</code>  
+**Param{object}**: userAttributes Dictionary of the user attributes.  
